@@ -260,4 +260,3 @@ Releases go to `geekychris/hitorro-maven`, a Maven repository kept in git.
   (`PAContext.asCreationPolicy()`) and the allocation disappeared. Worth remembering generally:
   JMH's allocation profiler (`-prof gc`) catches this class of regression that a pure throughput
   number can hide.
-  that need them.
