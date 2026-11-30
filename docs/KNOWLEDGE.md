@@ -214,3 +214,50 @@ Releases go to `geekychris/hitorro-maven`, a Maven repository kept in git.
   that declares it. Its inventory step rewrites poms in place, so only run it on a copy.
 - **Pull requests**: one per repo; library PRs merge and publish before the consumers
   that need them.
+
+## 9. The Propaccess path engine rewrite (HITORRO-2)
+
+- **A second engine, same facade.** hitorro-core 4.1.0 adds `Propaccess.Strategy.NEW`: an
+  immutable-compiled-path evaluator (`CompiledPath`/`Segment`/`NodeAccess`/`CreationPolicy` in
+  `com.hitorro.util.json.keys.propaccess`) that drives the exact same public `Propaccess`/
+  `PAContext`/`JVS` API as before. The old engine stays, is the default, and is reachable via
+  `LEGACY`/`OPTIMIZED` (both now mean "the old engine" — the old two-pass `parseLegacy` tokenizer
+  was retired once proven byte-identical to the single-pass one, so there is only one parser
+  left; `LEGACY`/`OPTIMIZED` differ in nothing except the accepted property value). Run both side
+  by side with `-Dhitorro.propaccess.strategy=NEW` vs unset/`LEGACY`/`OPTIMIZED`; see
+  `hitorro-core/docs/propaccess-engine-design.md` and `path-engine-report.md`.
+- **`PAContextTyped` needed zero changes.** hitorro-jsontypesystem's `PAContextTyped` (the
+  MLS/dynamic-field policy) extends `PAContext` and overrides its four hook methods; the new
+  engine drives those same hooks through a thin adapter (`PAContextCreationPolicy`), so
+  `PAContextTypedTest` and the whole hitorro-jsontypesystem suite pass identically under both
+  strategies without touching a line of jsontypesystem code. If you add a new `PAContext`
+  subclass anywhere, it gets the new engine for free the same way, as long as it only overrides
+  `PAContext`'s existing hook methods.
+- **`hitorro-core`'s `mvn verify`/`test` silently ran zero tests before this.** No explicit
+  `maven-surefire-plugin` version meant Maven fell back to 2.12.4, which auto-detected the
+  TestNG provider pulled in transitively by `groovy-testng` and ran a synthetic empty suite
+  (`Tests run: 0`, `BUILD SUCCESS`). Fixed by pinning `3.5.2` (matching every other hitorro-*
+  module). If a from-scratch hitorro-core checkout ever shows `Tests run: 0` again, check this
+  first before assuming the test suite is just empty.
+- **jqwik and Jupiter version-skew breaks test discovery, not compilation.** Adding
+  `net.jqwik:jqwik` to a module whose JUnit Jupiter/Platform versions arrive only transitively
+  (hitorro-core gets 5.9.2/1.9.2 through `groovy-test-junit5`) compiles fine but fails at test
+  *discovery* with `NoSuchMethodError` inside `IsTestableMethod` — jqwik 1.9.x needs JUnit
+  Platform 1.11.x. Fix by declaring `junit-jupiter-api`/`junit-jupiter-engine`/
+  `junit-platform-launcher` explicitly at a matching 5.11.x/1.11.x version so Maven's
+  nearest-wins mediation picks one consistent set.
+- **A `NodeAccess.setField`/`appendToArray` implementation must return what Jackson's
+  `ObjectNode.set`/`ArrayNode.add` return, not what `java.util.Map.put`/`List.add` return** —
+  Jackson's contract is "the value just installed" / "the array itself" (fluent-chaining),
+  which is the *opposite* of `Map.put`'s "previous value" for `setField`. Any new `NodeAccess<N>`
+  backend over a plain Java collection needs to adapt the return value explicitly, not just
+  delegate to the collection method — got this wrong once while building the extensibility test
+  for this ticket; see `CustomBackendExtensibilityTest`.
+- **Cache a per-`PAContext` adapter, not a per-call one.** The first cut of
+  `PAContextCreationPolicy` was constructed fresh inside `Propaccess.getSetNew` on every single
+  `get`/`set` call; a JMH run with `-prof gc` caught it allocating 16 B/op that the old engine's
+  hot path never paid. Moved to a field built once per `PAContext` instance
+  (`PAContext.asCreationPolicy()`) and the allocation disappeared. Worth remembering generally:
+  JMH's allocation profiler (`-prof gc`) catches this class of regression that a pure throughput
+  number can hide.
+  that need them.
