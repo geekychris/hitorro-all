@@ -19,7 +19,7 @@ the mesh runtime.
 | Source                 | `com.hitorro.mesh.pipelines.sources.SourceAdapter`                        | `META-INF/services/…sources.SourceAdapter`
 | Dynamic field mapper   | `com.hitorro.jsontypesystem.dynamic.DynamicFieldMapper`                   | Referenced by class name from a type's `Group.dynamic.class`
 | Retrieval stage        | `com.hitorro.retrieval.pipeline.Retriever`                                | Wired in `RetrievalPipelineBuilder` (no ServiceLoader — explicit)
-| Lucene field type      | `com.hitorro.index.config.LuceneFieldType`                                | Add to `$HT_BIN/config/jsonconfigs/lucene/lucene_fields.json`
+| Lucene field type      | `com.hitorro.index.config.LuceneFieldType`                                | Add to `$HT_BIN/config/jsonconfigs/lucene_fields.json` (read by `LuceneFieldTypes`) and `$HT_BIN/config/jsonconfigs/lucene/lucene_fields.json` (read by `JvsLuceneSink`)
 | Lucene analyzer        | Any Lucene `Analyzer`                                                     | `LuceneAnalyzerRegistry.registerLanguageAnalyzer("xx", instance)`
 | AI provider            | `com.hitorro.jsontypesystem.datamapper.AIOperations`                      | Constructor-injected or Spring-injected
 | Dataset               | Install script + manifest + type JSON in `hitorro-mesh-datasets`          | Auto-discovered by `mesh-init-data.sh`

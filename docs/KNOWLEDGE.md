@@ -260,3 +260,22 @@ Releases go to `geekychris/hitorro-maven`, a Maven repository kept in git.
   (`PAContext.asCreationPolicy()`) and the allocation disappeared. Worth remembering generally:
   JMH's allocation profiler (`-prof gc`) catches this class of regression that a pure throughput
   number can hide.
+
+## 10. Lucene field types: `lucene_fields.json` (HITORRO-6)
+
+- **Every index method a type uses must be defined.** A type field's index group names a
+  method (`text`, `textmarkup`, `identifier`, `long`, `int`, `double`, `date`, `boolean`); the
+  method's Lucene field type comes from `lucene_fields.json`. hitorro-index 4.1.0 throws
+  `Cannot build Lucene index plan … index method '<m>' has no entry in lucene_fields.json`
+  when one is missing. 4.0.0 silently built a plan that indexed nothing for that field, so a
+  missing file or method went unnoticed (hitorro-jvs-example-springboot's goldens had recorded
+  indexes with only `_source`/`_uid`).
+- **Two files, two readers.** `LuceneFieldTypes` (the type-driven indexer) reads
+  `config/jsonconfigs/lucene_fields.json` (array shape). `JvsLuceneSink` reads
+  `config/jsonconfigs/lucene/lucene_fields.json` (object shape). Add a new method to both
+  (the second file's `boolean` predates this and has no doc values).
+- **`boolean`** is a keyword field: indexed untokenized as `"true"`/`"false"` (`StringField`),
+  stored, with sorted-set doc values so it can be faceted (`<path>.boolean_s`). Used by
+  `demo_product.in_stock`.
+- An app whose `HT_BIN` is not a hitorro-all copy (an example app's own directory, a test
+  fixture) needs its own `config/jsonconfigs/lucene_fields.json`.
