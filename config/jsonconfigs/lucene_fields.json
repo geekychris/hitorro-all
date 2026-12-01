@@ -62,6 +62,15 @@
       "indexed": true,
       "tokenized": true,
       "docValues": false
+    },
+    {
+      "i18n": false,
+      "isid": false,
+      "name": "boolean",
+      "stored": true,
+      "indexed": true,
+      "tokenized": false,
+      "docValues": true
     }
   ]
 }
