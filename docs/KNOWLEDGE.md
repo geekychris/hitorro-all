@@ -282,7 +282,10 @@ Releases go to `geekychris/hitorro-maven`, a Maven repository kept in git.
 
 ## 11. Config secrets (HITORRO-18)
 
-- `config/` holds no credentials: passwords are `${HITORRO_DB_PASSWORD}`, `${HITORRO_QUEUE_PASSWORD}`,
+- `config/` holds no credentials: passwords are `${HITORRO_DB_PASSWORD}`, `${HITORRO_H2_PASSWORD}`, `${HITORRO_DERBY_PASSWORD}`,
+  `${HITORRO_SMTP_PASSWORD}`, `${HITORRO_QUEUE_PASSWORD}`,
   `${HITORRO_QUEUE_ACCESS_KEY}`, `${HITORRO_QUEUE_SECRET_ACCESS_KEY}` references, with no fallback.
   See `config/SECRETS.md`. `ConfigSecretsTest` (hitorro-app) guards against literals returning.
-- `config/ssh/` is gitignored; the SSH host key is generated on first start.
+- `config/ssh/` is gitignored; the SSH host key is meant to be generated on first start
+  (unverified: server code is outside this repo). Env-var expansion by the config loaders is also unverified;
+  see the "Unverified assumptions" section of `config/SECRETS.md`.

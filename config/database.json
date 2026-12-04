@@ -5,17 +5,17 @@
     "username": "htcms"
   },
   "h2file": {
-    "password": "${HITORRO_DB_PASSWORD}",
+    "password": "${HITORRO_H2_PASSWORD}",
     "url": "jdbc:h2:file:./data/hitorrodb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE",
     "username": "sa"
   },
   "derbydb": {
-    "password": "${HITORRO_DB_PASSWORD}",
+    "password": "${HITORRO_DERBY_PASSWORD}",
     "url": "jdbc:derby:${db.embedded.name};create=true",
     "username": "htcms"
   },
   "testdb": {
-    "password": "${HITORRO_DB_PASSWORD}",
+    "password": "",
     "url": "jdbc:h2:mem:testdb;MODE=MySQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1",
     "username": "sa"
   }

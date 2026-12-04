@@ -128,7 +128,7 @@
   "monitor": {
     "email": {
       "address": "chris@hitorro.com",
-      "password": "${HITORRO_DB_PASSWORD}",
+      "password": "${HITORRO_SMTP_PASSWORD}",
       "smtp": {
         "host": "smtp.mail.yahoo.com",
         "port": "465"

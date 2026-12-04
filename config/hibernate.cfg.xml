@@ -11,6 +11,7 @@
         <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
         <property name="connection.url">jdbc:mysql://localhost/htcms?autoReconnect=true</property>
         <property name="connection.username">root</property>
+        <!-- single-quoted attribute: keeps ConfigSecretsTest's scanner from reading the markup as a literal -->
         <property name='connection.password'>${HITORRO_DB_PASSWORD}</property>
 
         <!-- JDBC connection pool (use the built-in) -->
