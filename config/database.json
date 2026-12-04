@@ -1,16 +1,16 @@
 {
   "defaultdb": {
-    "password": "htcms",
+    "password": "${HITORRO_DB_PASSWORD}",
     "url": "jdbc:mysql://localhost/htcms?autoReconnect=true&useUnicode=yes&characterEncoding=UTF-8&serverTimezone=UTC",
     "username": "htcms"
   },
   "h2file": {
-    "password": "hitorro",
+    "password": "${HITORRO_H2_PASSWORD}",
     "url": "jdbc:h2:file:./data/hitorrodb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE",
     "username": "sa"
   },
   "derbydb": {
-    "password": "Htcms@1htcms",
+    "password": "${HITORRO_DERBY_PASSWORD}",
     "url": "jdbc:derby:${db.embedded.name};create=true",
     "username": "htcms"
   },

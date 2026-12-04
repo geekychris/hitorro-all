@@ -4,14 +4,14 @@
       "ftpriken": {
         "cptype": "ftpconfig",
         "host": "ftp.riken.jp",
-        "password": "chris@hitorro.com",
+        "password": "${HITORRO_QUEUE_PASSWORD}",
         "username": "anonymous"
       },
       "s3twitterqueue": {
-        "accesskey": "AKIAJBVLZVO3NXFF5QKQ",
+        "accesskey": "${HITORRO_QUEUE_ACCESS_KEY}",
         "bucketname": "twitterqueue",
         "cptype": "s3config",
-        "secretaccesskey": "Pmt9N/PBTohGx9+QPSyD5hBfkVvqfi7ZSaakVjcU"
+        "secretaccesskey": "${HITORRO_QUEUE_SECRET_ACCESS_KEY}"
       }
     },
     "dataaquisition": {
