@@ -26,3 +26,8 @@ pids/
 /hitorro-mesh-k8s/
 docs/target/
 .mvn-repo/
+
+# Secrets (HITORRO-18): SSH host key is generated on first start; local env files never committed
+config/ssh/
+.env
+*.local.env
