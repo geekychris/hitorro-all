@@ -56,6 +56,18 @@ Releases go to `geekychris/hitorro-maven`, a Maven repository kept in git.
   `~/.m2` with your local build, and every other build on the machine then uses it.
   Restore from hitorro-maven if it happens. To build an app against unpublished
   libraries, use an isolated local repository (`-Dmaven.repo.local=…`).
+- **After publishing, clear Jenkins' cached misses.** Jenkins pr-check keeps a shared Maven
+  repository (`/var/jenkins_home/.m2/repository` in the `jenkins` pod, namespace `cloudstack`
+  on spark). A consumer PR built *before* the release leaves `*.lastUpdated` "not found"
+  markers for the new version, and Maven won't look again until they expire, so the first
+  consumer build after the release fails with "was not found ... during a previous attempt".
+  Remove that version's directory there if it holds only `*.lastUpdated` /
+  `_remote.repositories` files (2026-12-14, basedms 4.1.0 and hitorro-spring-boot#6).
+- **Testcontainers on this Mac (Rancher Desktop):** set
+  `DOCKER_HOST=unix:///Users/chris/.rd/docker.sock` and
+  `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock`, or every container test is
+  silently skipped. The SDLC sandbox has no Docker at all, so run the PostgreSQL/MySQL matrix
+  locally before publishing.
 - **Prove a release is complete** by building the consumers with an empty local
   repository and only hitorro-maven plus Maven Central available. A pass with a warm
   `~/.m2` proves nothing.
