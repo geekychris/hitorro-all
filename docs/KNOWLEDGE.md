@@ -71,6 +71,18 @@ Releases go to `geekychris/hitorro-maven`, a Maven repository kept in git.
 - **Prove a release is complete** by building the consumers with an empty local
   repository and only hitorro-maven plus Maven Central available. A pass with a warm
   `~/.m2` proves nothing.
+- **Start a real application against a release before publishing it.** Passing module tests
+  don't prove an app can boot. basedms 4.4.0 passed its own suite but failed at Spring start-up
+  in every consumer, because a new entity (`RenditionDescriptor`) was missing from
+  `SupportEntities.ALL`. It had to be replaced by 4.4.1 (2026-12-14). Before pushing to
+  hitorro-maven, build `hitorro-example-springboot` against the new jar (isolated local
+  repository), run it with the `local` profile (`run-local.sh`), and call a few DMS API endpoints
+  with the token it writes to `~/.hitorro/dms-local-token`, including one from the new phase.
+  Publish only once it reaches `Started …` with no errors.
+- **Clearing Jenkins' cache:** use
+  `find /var/jenkins_home/.m2/repository/com/hitorro -name '*.lastUpdated' -delete`.
+  Don't use `find / -xdev`: `/var/jenkins_home` is a separate volume, so `-xdev` silently
+  finds nothing (2026-12-14, hitorro-spring-boot#12).
 
 ## 3. Releasing across layers
 
