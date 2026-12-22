@@ -28,8 +28,8 @@ docker run -p 9000:9000 -p 9001:9001 \
 3. Update the credentials in `SimpleMinioS3Test.java` if needed
 
 **Current credentials in test:**
-- Access Key: `4N82TRBS71UDJRPZOB4X`
-- Secret Key: `XbrHwzzrzkAeMMGHw6+m+E9HM2z24lUPr7c32gBY`
+- Access Key: `<ACCESS_KEY>`
+- Secret Key: `<SECRET_KEY>`
 
 ## Running the Test
 

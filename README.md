@@ -348,6 +348,36 @@ mvn test -pl hitorro-jsontypesystem -Dtest=JVSTest
 mvn test -pl hitorro-jsontypesystem -Dtest=JVSTest#shouldCreateEmptyJvs
 ```
 
+## Running the CI checks locally
+
+Jenkins' pr-check reads `cloudstack.build.yaml`. All commands below run from the repository root with Java 21 and Maven 3.9+.
+
+**Per pull request** (`hitorro-app` against the published libraries):
+
+```bash
+cws build run     # runs commands.verify
+# or, without cws:
+mvn -B -s .mvn/ci-settings.xml -Dmaven.repo.local="$PWD/.mvn-repo" -f hitorro-app/pom.xml verify
+```
+
+`cws build run` may warn that the `hitorro-all-*` siblings are not found; that is harmless.
+
+**Nightly family build** (every module in the root `pom.xml`, built and tested together; `cws build run` does not run `nightly:`):
+
+```bash
+./scripts/family-build.sh
+```
+
+It takes 20 minutes or more and 3-4 GB of disk, and installs into `.mvn-repo/family`, never `~/.m2`. Module directories that already exist are built as they are; only missing ones are cloned. `hitorro-streams-parquet` is a private repository, so you need access to it (set `HITORRO_GIT_BASE=git@github.com:geekychris` to clone over SSH).
+
+Limit: a module pinned to a version other than the one in its sibling's source is **not** tested against that source. The script ends by listing the `com.hitorro` versions that came from hitorro-maven instead.
+
+**Secret scan**, on a fresh clone (no build output or module checkouts):
+
+```bash
+gitleaks dir .
+```
+
 ## Spring Boot Integration
 
 The `hitorro-spring-boot/` directory contains the auto-configuration and starter modules. Core modules remain Spring-agnostic; the Spring Boot modules bridge via auto-configuration.

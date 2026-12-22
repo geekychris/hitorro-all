@@ -66,9 +66,9 @@ Step 4: Verifying bucket 'test'...
   ✓ Bucket verified
 
 Step 5: Creating app token via mc...
-  → mc: Access Key: ABCD1234EFGH5678
-  → mc: Secret Key: secretkey12345678901234567890
-  ✓ App Access Key: ABCD1234EFGH5678
+  → mc: Access Key: <ACCESS_KEY>
+  → mc: Secret Key: <SECRET_KEY>
+  ✓ App Access Key: <ACCESS_KEY>
   ✓ App Secret Key: secretkey...
 
 Test directory: test-run-abc12345
@@ -87,7 +87,7 @@ Using: admin / mypassword
 
 METHOD 2: Testing with APP TOKEN
 ----------------------------------------
-Using: ABCD1234EFGH5678 / secretkey...
+Using: <ACCESS_KEY> / secretkey...
   Test 1: Write text file... ✓
   Test 2: Check file exists and metadata... ✓
   Test 3: Read file back... ✓
@@ -102,13 +102,13 @@ Using: ABCD1234EFGH5678 / secretkey...
 
 Authentication Methods Demonstrated:
   1. Root username/password: admin / mypassword
-  2. App token (access key): ABCD1234EFGH5678
+  2. App token (access key): <ACCESS_KEY>
 
 View files in MinIO Console:
   http://localhost:9001/browser/test/test-run-abc12345
 
 Clean up app token:
-  docker exec -it a1b2c3d4e5f6 mc admin accesskey rm mylocal ABCD1234EFGH5678
+  docker exec -it a1b2c3d4e5f6 mc admin accesskey rm mylocal <ACCESS_KEY>
 ==============================================================
 ```
 
@@ -126,8 +126,8 @@ docker exec -it <container_id> mc admin accesskey create mylocal/admin \
 ```
 
 It then parses the output to extract:
-- **Access Key**: e.g., `ABCD1234EFGH5678`
-- **Secret Key**: e.g., `secretkey12345678901234567890`
+- **Access Key**: e.g., `<ACCESS_KEY>`
+- **Secret Key**: e.g., `<SECRET_KEY>`
 
 ### Test Structure
 
@@ -141,8 +141,8 @@ runS3Tests(
 
 // METHOD 2: App token
 runS3Tests(
-    "ABCD1234EFGH5678",                    // app access key
-    "secretkey12345678901234567890",      // app secret key
+    "<ACCESS_KEY>",                    // app access key
+    "<SECRET_KEY>",      // app secret key
     "test-run-abc/app-token-auth"
 );
 ```
@@ -164,7 +164,7 @@ The test shows you how to clean up the app token:
 
 ```bash
 # Get the access key from test output
-ACCESS_KEY="ABCD1234EFGH5678"
+ACCESS_KEY="<ACCESS_KEY>"
 
 # Remove it
 docker exec -it <container_id> mc admin accesskey rm mylocal $ACCESS_KEY
