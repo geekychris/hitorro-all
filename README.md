@@ -368,7 +368,7 @@ mvn -B -s .mvn/ci-settings.xml -Dmaven.repo.local="$PWD/.mvn-repo" -f hitorro-ap
 ./scripts/family-build.sh
 ```
 
-It takes 20 minutes or more and 3-4 GB of disk, and installs into `.mvn-repo/family`, never `~/.m2`. Module directories that already exist are built as they are; only missing ones are cloned. `hitorro-jsonsql` and `hitorro-streams-parquet` are private repositories, so you need access to them (set `HITORRO_GIT_BASE=git@github.com:geekychris` to clone over SSH).
+It takes 20 minutes or more and 3-4 GB of disk, and installs into `.mvn-repo/family`, never `~/.m2`. Module directories that already exist are built as they are; only missing ones are cloned. `hitorro-streams-parquet` is a private repository, so you need access to it (set `HITORRO_GIT_BASE=git@github.com:geekychris` to clone over SSH).
 
 Limit: a module pinned to a version other than the one in its sibling's source is **not** tested against that source. The script ends by listing the `com.hitorro` versions that came from hitorro-maven instead.
 

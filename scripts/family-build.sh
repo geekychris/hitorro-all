@@ -15,8 +15,8 @@ if [ "${1:-}" = --list-modules ]; then printf '%s\n' "$modules"; exit 0; fi
 for m in $modules; do
   # An existing checkout is built as it is, never pulled, stashed or switched.
   [ -f "$m/pom.xml" ] && continue
-  # Private modules are declared under siblings: in cloudstack.build.yaml, so
-  # Jenkins clones them (with its credential) to ../hitorro-all-<name> first.
+  # Modules declared under siblings: in cloudstack.build.yaml (the private one
+  # needs it) are cloned by Jenkins to ../hitorro-all-<name> first.
   sibling="../hitorro-all-${m#hitorro-}"
   if [ -f "$sibling/pom.xml" ]; then
     echo "family-build: copying $m from $sibling"

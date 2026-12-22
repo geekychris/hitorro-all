@@ -2,8 +2,9 @@ stack: maven-library
 commands:
   setup: mvn -B -s .mvn/ci-settings.xml -Dmaven.repo.local="$PWD/.mvn-repo" -f hitorro-app/pom.xml dependency:go-offline
   verify: mvn -B -s .mvn/ci-settings.xml -Dmaven.repo.local="$PWD/.mvn-repo" -f hitorro-app/pom.xml verify
-# The only private module repositories. The Siblings stage has the GitHub credential
-# that the stage running nightly: lacks; scripts/family-build.sh copies them from here.
+# Cloned by the Siblings stage, which has the GitHub credential that the stage running
+# nightly: lacks (hitorro-streams-parquet is private; hitorro-jsonsql is public).
+# scripts/family-build.sh copies them from here.
 siblings:
   - repo: https://github.com/geekychris/hitorro-jsonsql
     dir: hitorro-all-jsonsql
