@@ -179,8 +179,8 @@ docker run -p 9000:9000 -p 9001:9001 \
 3. Use the provided credentials in the test
 
 **Current test credentials:**
-- Access Key: `4N82TRBS71UDJRPZOB4X`
-- Secret Key: `XbrHwzzrzkAeMMGHw6+m+E9HM2z24lUPr7c32gBY`
+- Access Key: `<ACCESS_KEY>`
+- Secret Key: `<SECRET_KEY>`
 
 ## Expected Output - HitorroS3AbstractionTest
 

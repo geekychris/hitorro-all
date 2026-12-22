@@ -116,8 +116,8 @@ The test is pre-configured with your credentials:
 ```java
 MINIO_ENDPOINT = "http://localhost:9000"
 BUCKET_NAME = "test"
-ACCESS_KEY = "4N82TRBS71UDJRPZOB4X"
-SECRET_KEY = "XbrHwzzrzkAeMMGHw6+m+E9HM2z24lUPr7c32gBY"
+ACCESS_KEY = "<ACCESS_KEY>"
+SECRET_KEY = "<SECRET_KEY>"
 ```
 
 ## View Results
